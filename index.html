@@ -1,0 +1,70 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>TakyuP Web Tuner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="title">TakyuP Web Tuner</div>
+      <div class="sub">ブラウザだけで動くボーカル用チューナー</div>
+    </header>
+
+    <section class="panel">
+      <div class="controls">
+        <button id="startBtn" class="btn btnStart">Start</button>
+
+        <div class="status">
+          <div class="label">状態</div>
+          <div id="statusText" class="value">スタートを押してマイクの許可をしてください</div>
+        </div>
+
+        <div class="wave">
+          <label class="label" for="waveSelect">参照音 波形</label>
+          <select id="waveSelect" class="select">
+            <option value="sine">sine</option>
+            <option value="triangle">triangle</option>
+            <option value="square">square</option>
+            <option value="sawtooth">sawtooth</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="errorBox" class="error hidden"></div>
+    </section>
+
+    <section class="panel">
+      <div class="kbdControls">
+        <div class="refVolBox">
+          <div class="label">参照音 音量</div>
+          <input id="refVol" class="range" type="range" min="-36" max="0" step="1" value="-12" />
+          <div id="refVolVal" class="value small">-12 dB</div>
+        </div>
+      </div>
+
+      <div id="kbdWrap" class="kbdWrap" aria-label="Keyboard C2 to C5"></div>
+    </section>
+
+    <section class="panel">
+      <div class="graphRow">
+        <!-- 左：音量メーター → 右：ミニマップ → メイン -->
+        <canvas id="meterCanvas" class="meterCanvas" aria-label="Level meter"></canvas>
+        <canvas id="miniCanvas" class="miniCanvas" aria-label="Mini map"></canvas>
+        <canvas id="pitchCanvas" class="pitchCanvas" aria-label="Pitch contour"></canvas>
+      </div>
+
+      <div class="legend">
+        <div><span class="chip in"></span>Strong（実線）</div>
+        <div><span class="chip weak"></span>Weak/Bridge（薄い点線）</div>
+        <div><span class="chip tgt"></span>ターゲット</div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
